@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#070913">
+    <title>Hyper Aim Hunter</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-grid"></div>
+        <div class="intro-content">
+            <div class="intro-reticle">
+                <span class="ring-outer"></span>
+                <span class="ring-inner"></span>
+                <span class="cross-h"></span>
+                <span class="cross-v"></span>
+            </div>
+            <h1 class="intro-title">HYPER AIM <span>HUNTER</span></h1>
+            <p class="intro-subtitle">REAKSIYA VA ANIQLIK SINOVI</p>
+            <div class="intro-loader">
+                <div class="intro-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-cyan"></div>
+    <div class="bg-glow glow-pink"></div>
+
+    <main id="app" class="app-container hidden-app">
+        <header class="top-bar">
+            <div class="brand" id="brand-home" title="Bosh menyuga qaytish">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <line x1="12" y1="1" x2="12" y2="5"></line>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="1" y1="12" x2="5" y2="12"></line>
+                    <line x1="19" y1="12" x2="23" y2="12"></line>
+                </svg>
+                <div class="brand-info">
+                    <span class="brand-name">Hyper Aim Hunter</span>
+                    <span id="rank-badge" class="rank-badge">Yangi Mergan</span>
+                </div>
+            </div>
+
+            <div class="player-badges">
+                <div class="badge-xp">
+                    <span class="badge-label">XP:</span>
+                    <span id="total-xp">0</span>
+                </div>
+                <div class="badge-record">
+                    <span class="badge-label">Rekord:</span>
+                    <span id="best-score">0</span>
+                </div>
+                <button id="home-btn" class="icon-btn home-btn hidden" title="Bosh menyu (Rejimlar)" aria-label="Bosh menyu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </button>
+                <button id="sound-toggle" class="icon-btn" title="Ovozni yoqish/o'chirish" aria-label="Ovoz">
+                    <svg id="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-item gold">
+                <span class="stat-title">Nishon:</span>
+                <span id="score-val" class="stat-value">0</span>
+            </div>
+
+            <div class="stat-item cyan">
+                <span class="stat-title">Combo:</span>
+                <span id="combo-val" class="stat-value">x1</span>
+            </div>
+
+            <div class="stat-item pink">
+                <span class="stat-title">Aniqlik:</span>
+                <span id="accuracy-val" class="stat-value">100%</span>
+            </div>
+
+            <div class="stat-item gold">
+                <span class="stat-title">Vaqt:</span>
+                <span id="time-val" class="stat-value">20s</span>
+            </div>
+        </section>
+
+        <div class="time-progress-wrap">
+            <div id="time-progress-bar" class="time-progress-bar"></div>
+        </div>
+
+        <section id="arena" class="arena">
+            <div id="active-mode-tag" class="active-mode-tag hidden">Klassik</div>
+
+            <div id="start-screen" class="overlay-screen">
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="classic">Klassik</button>
+                    <button class="mode-btn" data-mode="speed">Tezkor</button>
+                    <button class="mode-btn" data-mode="moving">Harakatli</button>
+                    <button class="mode-btn" data-mode="hardcore">Ekstremal</button>
+                </div>
+
+                <div class="time-config-box">
+                    <span class="time-config-label">Vaqt (soniya):</span>
+                    <div class="time-presets">
+                        <button type="button" class="time-preset-btn" data-time="15">15s</button>
+                        <button type="button" class="time-preset-btn active" data-time="20">20s</button>
+                        <button type="button" class="time-preset-btn" data-time="30">30s</button>
+                        <button type="button" class="time-preset-btn" data-time="60">60s</button>
+                    </div>
+                    <div class="custom-time-wrap">
+                        <input type="number" id="custom-time-input" class="custom-time-input" min="5" max="300" value="20" aria-label="O'yin vaqti">
+                        <span class="unit-label">s</span>
+                    </div>
+                </div>
+
+                <p class="mode-desc" id="mode-desc">Tanlangan vaqt ichida paydo bo'ladigan nishonlarni iloji boricha tez va aniq nishonga oling.</p>
+
+                <div class="legend-pills">
+                    <span class="pill orange">● Oddiy (+1)</span>
+                    <span class="pill cyan">● Bonus (+2)</span>
+                    <span class="pill green">● Vaqt (+2s)</span>
+                    <span class="pill danger">● Bomba (-3)</span>
+                </div>
+
+                <button id="start-btn" class="neon-btn">
+                    <span class="play-triangle">▶</span> Hozir O'ynash
+                </button>
+            </div>
+
+            <div id="end-screen" class="overlay-screen hidden">
+                <h2 class="end-title">Vaqt Tugadi!</h2>
+                <p class="end-result">
+                    Natija: <span id="final-score">0</span> nishon (<span id="earned-xp">+0 XP</span>)
+                </p>
+                <div class="end-details">
+                    <span>Aniqlik: <strong id="final-accuracy">0%</strong></span>
+                    <span>Maks Combo: <strong id="final-combo">x1</strong></span>
+                    <span>Reaksiya: <strong id="final-reaction">0 ms</strong></span>
+                </div>
+                <div class="end-actions">
+                    <button id="restart-btn" class="neon-btn">
+                        <span class="play-triangle">↻</span> Qayta O'ynash
+                    </button>
+                    <button id="menu-btn" class="secondary-btn">
+                        ☰ Rejimlar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <span class="footer-line"></span>
+            <p class="creator-credit">By <span>Muzaffar</span></p>
+            <span class="footer-line"></span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

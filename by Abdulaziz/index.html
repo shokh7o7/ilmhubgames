@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kanyon Parvozi — By Aliyev Abdulaziz</title>
+  <meta
+    name="description"
+    content="Kanyon Parvozi — tezkor arkada o‘yini: dronlardan qoching, kristallarni yig‘ing, tezlanish va binafsha impuls bilan rekord o‘rnating. By Aliyev Abdulaziz."
+  />
+  <meta property="og:title" content="Kanyon Parvozi — By Aliyev Abdulaziz" />
+  <meta
+    property="og:description"
+    content="Kuchaytirilgan Kanyon Parvozi brauzer o‘yini — 5 xil dron, boss to‘lqinlari, binafsha impuls va silliq 60 FPS fizika."
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-state="title">
+  <main class="shell">
+    <section class="arena-frame" aria-label="Kanyon Parvozi o‘yin maydoni">
+      <div class="arena-stage" id="arena-stage" data-testid="arena-stage">
+        <canvas id="game-canvas" class="game-canvas" width="1280" height="720" data-testid="game-canvas"></canvas>
+
+        <div id="hud-layer" class="hud-layer" aria-live="polite">
+          <div class="hud-cluster hud-top-left">
+            <div class="hud-vitality" aria-label="Jonlar">
+              <div id="hud-hp-pips" class="hp-pips">
+                <span class="hp-pip is-full" data-pip="0">
+                  <svg viewBox="0 0 28 14" fill="none" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="25" height="11" rx="4" stroke-width="2" />
+                    <line x1="6" y1="4.5" x2="22" y2="4.5" stroke-width="1.5" stroke-linecap="round" class="pip-shine" />
+                  </svg>
+                </span>
+                <span class="hp-pip is-full" data-pip="1">
+                  <svg viewBox="0 0 28 14" fill="none" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="25" height="11" rx="4" stroke-width="2" />
+                    <line x1="6" y1="4.5" x2="22" y2="4.5" stroke-width="1.5" stroke-linecap="round" class="pip-shine" />
+                  </svg>
+                </span>
+                <span class="hp-pip is-full" data-pip="2">
+                  <svg viewBox="0 0 28 14" fill="none" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="25" height="11" rx="4" stroke-width="2" />
+                    <line x1="6" y1="4.5" x2="22" y2="4.5" stroke-width="1.5" stroke-linecap="round" class="pip-shine" />
+                  </svg>
+                </span>
+              </div>
+              <span id="hud-shield-tag" class="hud-buff-tag is-shield" hidden>QALQON</span>
+            </div>
+
+            <div class="hud-bars">
+              <div class="bar-row">
+                <span class="bar-kicker">SPACE · TEZLANISH</span>
+                <div class="bar-track">
+                  <span id="dash-bar-ghost" class="bar-ghost"></span>
+                  <span id="dash-bar-fill" class="bar-fill bar-sand"></span>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span id="emp-bar-label" class="bar-kicker">E · IMPULS 0%</span>
+                <div class="bar-track">
+                  <span id="emp-bar-fill" class="bar-fill bar-purple"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="hud-buffs" class="hud-buffs">
+              <span id="buff-slow" class="hud-buff-tag is-slow" hidden>VAQT SEKIN</span>
+              <span id="buff-magnet" class="hud-buff-tag is-magnet" hidden>MAGNIT</span>
+            </div>
+          </div>
+
+          <div class="hud-top-center">
+            <div id="wave-banner" class="wave-banner" hidden>
+              <span id="wave-banner-kicker">TO‘LQIN 01</span>
+              <strong id="wave-banner-title">KANYON OCHILDI</strong>
+            </div>
+            <div id="boss-hud" class="boss-hud" hidden>
+              <div class="boss-hud-head">
+                <span>KANYON BOSSI</span>
+                <strong id="boss-hp-text">100%</strong>
+              </div>
+              <div class="boss-bar-track">
+                <span id="boss-bar-ghost" class="boss-bar-ghost"></span>
+                <span id="boss-bar-fill" class="boss-bar-fill"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-cluster hud-top-right">
+            <div class="hud-stats">
+              <div class="stat-unit">
+                <span class="stat-kicker">BALL</span>
+                <strong id="hud-score" class="stat-num">0</strong>
+              </div>
+              <div class="stat-unit">
+                <span class="stat-kicker">REKORD</span>
+                <strong id="hud-best" class="stat-num stat-muted">0</strong>
+              </div>
+              <div class="stat-unit">
+                <span class="stat-kicker">TO‘LQIN</span>
+                <strong id="hud-wave" class="stat-num">01</strong>
+              </div>
+              <div id="hud-combo-wrap" class="stat-unit stat-combo" hidden>
+                <span class="stat-kicker">KOMBO</span>
+                <strong id="hud-combo" class="stat-num stat-purple">×2</strong>
+              </div>
+            </div>
+
+            <div class="hud-utils">
+              <button id="btn-sound" class="util-btn" type="button" tabindex="-1" aria-label="Tovush (M)" title="Tovush (M)">
+                <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M11 5L6 9H2V15H6L11 19V5Z" />
+                  <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke-linecap="round" />
+                  <path d="M18.8 5.5C21.5 8.5 21.5 15.5 18.8 18.5" stroke-linecap="round" />
+                </svg>
+                <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+                  <path d="M11 5L6 9H2V15H6L11 19V5Z" />
+                  <path d="M22 9L16 15M16 9L22 15" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button id="btn-pause" class="util-btn" type="button" tabindex="-1" aria-label="Pauza (P)" title="Pauza (P)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              </button>
+              <button id="btn-restart" class="util-btn" type="button" tabindex="-1" aria-label="Qayta boshlash (R)" title="Qayta boshlash (R)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 12A9 9 0 1 0 6 5.3L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M3 3V8H8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="touch-controls" class="touch-controls" aria-label="Mobil boshqaruv">
+            <div class="touch-dpad">
+              <button class="touch-btn" type="button" data-dir="up" aria-label="Tepaga">▲</button>
+              <div class="touch-dpad-row">
+                <button class="touch-btn" type="button" data-dir="left" aria-label="Chapga">◀</button>
+                <button class="touch-btn" type="button" data-dir="down" aria-label="Pastga">▼</button>
+                <button class="touch-btn" type="button" data-dir="right" aria-label="O‘ngga">▶</button>
+              </div>
+            </div>
+            <div class="touch-actions">
+              <button id="touch-dash" class="touch-act-btn is-sand" type="button">Tezlanish</button>
+              <button id="touch-emp" class="touch-act-btn is-purple" type="button">Impuls</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="title-overlay" class="modal-backdrop">
+          <div class="modal-card title-card">
+            <div class="title-emblem" aria-hidden="true">
+              <svg viewBox="0 0 88 88" fill="none">
+                <polygon points="44,6 82,44 44,82 6,44" stroke="#8B5CF6" stroke-width="2" fill="#13271B" />
+                <polygon points="44,14 74,44 44,74 14,44" stroke="rgba(232,220,196,0.22)" stroke-width="1.2" />
+                <path d="M62 44L29 31L36 44L29 57L62 44Z" fill="#E8DCC4" stroke="#8B5CF6" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="24" cy="44" r="3.5" fill="#8B5CF6" />
+              </svg>
+            </div>
+
+            <h1 class="modal-title">Kanyon Parvozi</h1>
+            <p class="modal-desc">
+              Ta’qibchi, lazer hujumchi, aylanma dron, nova mina va bosslardan qochib kristallarni yig‘ing.
+              Space bilan tezlaning, E tugmasi bilan binafsha impulsni portlating.
+            </p>
+
+            <div class="mode-toggle" role="radiogroup" aria-label="Qiyinlik darajasi">
+              <button id="mode-standard" class="mode-btn active" type="button" data-mode="standard" aria-checked="true">Standart</button>
+              <button id="mode-hard" class="mode-btn" type="button" data-mode="hard" aria-checked="false">Qattiq rejim</button>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-start-game" class="btn-primary-purple" type="button" data-start="true">O‘yinni boshlash</button>
+            </div>
+
+            <p id="title-best-line" class="title-best-line" hidden>Shaxsiy rekord: <strong id="title-best-val">0</strong></p>
+
+            <p class="controls-strip">WASD / Strelkalar · Space Tezlanish · E Impuls · P Pauza · R Qayta</p>
+          </div>
+        </div>
+
+        <div id="status-overlay" class="modal-backdrop" hidden>
+          <div class="modal-card status-card">
+            <span id="status-kicker" class="status-kicker">PAUZA</span>
+            <h2 id="status-title" class="modal-title">O‘yin to‘xtatildi</h2>
+            <p id="status-desc" class="modal-desc">Istalgan vaqtda parvozni davom ettirishingiz mumkin.</p>
+
+            <div class="status-stats">
+              <div class="ss-tile">
+                <span>Yakuniy ball</span>
+                <strong id="ss-score">0</strong>
+              </div>
+              <div class="ss-tile">
+                <span>Shaxsiy rekord</span>
+                <strong id="ss-best">0</strong>
+              </div>
+              <div class="ss-tile">
+                <span id="ss-extra-lbl">To‘lqin · Kristall</span>
+                <strong id="ss-extra-val">01 · 0</strong>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-status-primary" class="btn-primary-purple" type="button" data-start="true">Davom etish</button>
+              <button id="btn-status-secondary" class="btn-ghost-sand" type="button">Qayta boshlash</button>
+              <button id="btn-status-menu" class="btn-ghost-sand" type="button">Bosh menyu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="credit-bar" aria-label="Muallif">
+      <span class="credit-gem" aria-hidden="true"></span>
+      <span class="credit-text">By Aliyev Abdulaziz</span>
+      <span class="credit-gem" aria-hidden="true"></span>
+    </div>
+  </main>
+
+  <script defer src="./script.js"></script>
+</body>
+</html>

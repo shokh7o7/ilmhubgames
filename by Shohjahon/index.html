@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tosh · Qaychi · Qog'oz — By Tursunov Shohjahon</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/rps.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 64 64"><path d="M36.60 13.56A19 19 0 0 1 50.90 33.99" fill="none" stroke="#22e0ff" stroke-width="5" stroke-linecap="round"/><path d="M45.67 45.20A19 19 0 0 1 20.83 47.37" fill="none" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/><path d="M13.74 37.24A19 19 0 0 1 24.27 14.64" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/><path d="M49.96 42.94L57.36 34.67L44.43 33.31Z" fill="#22e0ff" stroke="#22e0ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.55 42.08L17.01 52.63L24.65 42.11Z" fill="#ff5c8a" stroke="#ff5c8a" stroke-width="1.5" stroke-linejoin="round"/><path d="M32.49 10.98L21.63 8.70L26.92 20.58Z" fill="#ffc83d" stroke="#ffc83d" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 22c1.200 6.800 3.200 8.800 10 10-6.800 1.200-8.800 3.200-10 10-1.200-6.800-3.200-8.800-10-10 6.800-1.200 8.800-3.200 10-10z" fill="#fff"/></symbol>
+
+      <symbol id="i-rock" viewBox="0 0 100 100">
+        <g stroke="none">
+          <path d="M14 62 24 34 50 52Z" fill="#6b7fa8"/>
+          <path d="M24 34 46 16 50 52Z" fill="#8ea3cc"/>
+          <path d="M46 16 74 22 50 52Z" fill="#b4c4e8"/>
+          <path d="M74 22 90 48 50 52Z" fill="#7c90ba"/>
+          <path d="M90 48 82 78 50 52Z" fill="#566a93"/>
+          <path d="M82 78 50 88 50 52Z" fill="#46587c"/>
+          <path d="M50 88 14 62 50 52Z" fill="#5a6e99"/>
+        </g>
+        <path d="M14 62 24 34 46 16 74 22 90 48 82 78 50 88Z" fill="none" stroke="#1d2748" stroke-width="3" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-paper" viewBox="0 0 100 100">
+        <path d="M26 10h34l20 20v56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#e8f0ff" stroke="#1d2748" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 10v16a4 4 0 0 0 4 4h16z" fill="#a9bdf0" stroke="#1d2748" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M32 50h36M32 62h36M32 74h22" fill="none" stroke="#6f89d6" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="i-scissors" viewBox="0 0 100 100">
+        <path d="M36 66 72 12M64 66 28 12" fill="none" stroke="#1d2748" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="30" cy="79" r="13" fill="none" stroke="#1d2748" stroke-width="14"/>
+        <circle cx="70" cy="79" r="13" fill="none" stroke="#1d2748" stroke-width="14"/>
+        <path d="M36 66 72 12M64 66 28 12" fill="none" stroke="#dfe9ff" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="30" cy="79" r="13" fill="none" stroke="#ff5c8a" stroke-width="7"/>
+        <circle cx="70" cy="79" r="13" fill="none" stroke="#ff5c8a" stroke-width="7"/>
+        <circle cx="50" cy="45" r="5" fill="#1d2748"/>
+        <circle cx="50" cy="45" r="2" fill="#dfe9ff"/>
+      </symbol>
+
+      <symbol id="i-ready" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="32" fill="none" stroke="#4d6bd6" stroke-width="5" stroke-dasharray="7 9" stroke-linecap="round"/>
+        <path d="M39 41a11 11 0 1 1 16 9.500c-3.500 2-5 4-5 8" fill="none" stroke="#9db8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="70" r="3.800" fill="#9db8ff"/>
+      </symbol>
+
+      <symbol id="i-timeout" viewBox="0 0 100 100">
+        <circle cx="50" cy="54" r="30" fill="none" stroke="#ff5c8a" stroke-width="7"/>
+        <path d="M50 34v22l13 8M40 12h20" fill="none" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 20.500s-7.500-4.600-9.400-9.300C1.400 8.100 3.500 5 6.800 5c2 0 3.600 1.100 5.200 3 1.600-1.900 3.200-3 5.200-3 3.300 0 5.400 3.100 4.200 6.200-1.900 4.700-9.400 9.300-9.400 9.300z" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.800 12 6.800l2.500-2M9.500 19.200 12 17.200l2.500 2M5 10.500l2.800.4-.5 3M19 10.500l-2.800.4.500 3M5 13.500l2.800-.4-.5-3M19 13.500l-2.800-.4.500-3" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M4 11l8-7 8 7M6 10v9a1 1 0 0 0 1 1h3.500v-5h3v5H17a1 1 0 0 0 1-1v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M8 5.500v13a1 1 0 0 0 1.500.86l10.500-6.500a1 1 0 0 0 0-1.720L9.500 4.640A1 1 0 0 0 8 5.500z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24">
+        <path d="M20 12a8 8 0 1 1-2.600-5.900M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M4.500 20a7.500 7.500 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 3 5 13.500h6L10 21l8-10.500h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="floaters" aria-hidden="true">
+    <svg class="fl f1"><use href="#i-rock"/></svg>
+    <svg class="fl f2"><use href="#i-paper"/></svg>
+    <svg class="fl f3"><use href="#i-scissors"/></svg>
+    <svg class="fl f4"><use href="#i-paper"/></svg>
+    <svg class="fl f5"><use href="#i-rock"/></svg>
+    <svg class="fl f6"><use href="#i-scissors"/></svg>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-ico"><use href="#i-logo"/></svg>
+        <div>
+          <h1>Tosh <span>·</span> Qaychi <span>·</span> Qog'oz</h1>
+          <p class="credit">By Tursunov Shohjahon</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="snowBtn" type="button" aria-label="Qor effekti"><svg><use href="#i-snow"/></svg></button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Ovoz"><svg><use href="#i-sound"/></svg></button>
+        <button class="icon-btn hidden" id="homeBtn" type="button" aria-label="Bosh menyu"><svg><use href="#i-home"/></svg></button>
+      </div>
+    </header>
+
+    <section class="screen active" id="screenStart">
+      <div class="hero">
+        <span class="eyebrow">Mantiq, tezlik va omad</span>
+        <h2>Kompyuterni yenga olasizmi?</h2>
+        <div class="rules">
+          <div class="rule"><svg><use href="#i-rock"/></svg><span class="r-arrow"><svg><use href="#i-arrow"/></svg></span><svg><use href="#i-scissors"/></svg></div>
+          <div class="rule"><svg><use href="#i-scissors"/></svg><span class="r-arrow"><svg><use href="#i-arrow"/></svg></span><svg><use href="#i-paper"/></svg></div>
+          <div class="rule"><svg><use href="#i-paper"/></svg><span class="r-arrow"><svg><use href="#i-arrow"/></svg></span><svg><use href="#i-rock"/></svg></div>
+        </div>
+      </div>
+
+      <div class="start-grid">
+        <div class="panel setup">
+          <label class="field name-field">
+            <svg class="f-ico"><use href="#i-user"/></svg>
+            <input id="nameInput" type="text" maxlength="14" placeholder=" " autocomplete="off" />
+            <span class="f-label">Ismingiz</span>
+          </label>
+
+          <div class="group">
+            <span class="field-label">Rejim</span>
+            <div class="modes" id="modeChips">
+              <button class="chip mode active" type="button" data-mode="classic">
+                <span class="m-ico"><svg><use href="#i-target"/></svg></span>
+                <span class="m-txt"><b>Klassik</b><small>5 raund, 3 g'alabagacha</small></span>
+                <span class="m-check"><svg><use href="#i-check"/></svg></span>
+              </button>
+              <button class="chip mode" type="button" data-mode="fast">
+                <span class="m-ico"><svg><use href="#i-bolt"/></svg></span>
+                <span class="m-txt"><b>Tezkor</b><small>Har raundga atigi 3 soniya</small></span>
+                <span class="m-check"><svg><use href="#i-check"/></svg></span>
+              </button>
+              <button class="chip mode" type="button" data-mode="survival">
+                <span class="m-ico"><svg class="heart-ico"><use href="#i-heart"/></svg></span>
+                <span class="m-txt"><b>Omon qolish</b><small>3 jon, to'xtovsiz davom etadi</small></span>
+                <span class="m-check"><svg><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group">
+            <span class="field-label">Kompyuter kuchi</span>
+            <div class="meter" id="diffChips" data-level="easy">
+              <div class="track"><div class="fill"></div></div>
+              <button class="chip step active" type="button" data-diff="easy"><i class="node"></i><b>Oson</b></button>
+              <button class="chip step" type="button" data-diff="mid"><i class="node"></i><b>O'rta</b></button>
+              <button class="chip step" type="button" data-diff="hard"><i class="node"></i><b>Qiyin</b></button>
+            </div>
+            <p class="diff-note" id="diffNote"></p>
+          </div>
+
+          <button class="restart start-btn" id="startBtn" type="button"><svg><use href="#i-play"/></svg>Jangni boshlash</button>
+          <p class="hint">Klaviatura: 1 Tosh, 2 Qog'oz, 3 Qaychi. Boshlash uchun Enter.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title"><svg class="t-ico"><use href="#i-trophy"/></svg>Eng yaxshi o'yinchilar</h2>
+          <ol class="board" id="board"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screenGame">
+      <div class="hud">
+        <div class="hud-box">
+          <span class="lbl">Ball</span>
+          <b id="scoreVal">0</b>
+        </div>
+        <div class="hud-box">
+          <span class="lbl" id="roundLabel">Raund</span>
+          <b id="roundVal">1/5</b>
+          <div class="pips" id="pips"></div>
+        </div>
+        <div class="hud-box">
+          <span class="lbl">Seriya</span>
+          <b id="streakVal">0</b>
+          <small id="multVal">x1</small>
+        </div>
+      </div>
+
+      <div class="score-line">
+        <div class="side-score you"><span>Siz</span><b id="playerScore">0</b></div>
+        <div class="timer" id="timerWrap">
+          <svg viewBox="0 0 44 44"><circle class="t-bg" cx="22" cy="22" r="19"/><circle class="t-fg" id="timerRing" cx="22" cy="22" r="19"/></svg>
+          <span id="timerText"></span>
+        </div>
+        <div class="side-score bot"><span>Kompyuter</span><b id="botScore">0</b></div>
+      </div>
+
+      <section class="arena">
+        <div class="side you" id="sideYou">
+          <div class="hand" id="playerHand"><svg><use href="#i-ready"/></svg></div>
+          <span class="who">Siz</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="side bot" id="sideBot">
+          <div class="hand flip" id="botHand"><svg><use href="#i-ready"/></svg></div>
+          <span class="who">Kompyuter</span>
+        </div>
+      </section>
+
+      <h2 id="result" class="result"><span class="r-ico" id="resultIcon"></span><span id="resultText">Tanlang va jangni boshlang</span></h2>
+
+      <section class="choices" id="choices">
+        <button class="choice" type="button" data-choice="rock"><svg><use href="#i-rock"/></svg><span>Tosh</span><kbd>1</kbd></button>
+        <button class="choice" type="button" data-choice="paper"><svg><use href="#i-paper"/></svg><span>Qog'oz</span><kbd>2</kbd></button>
+        <button class="choice" type="button" data-choice="scissors"><svg><use href="#i-scissors"/></svg><span>Qaychi</span><kbd>3</kbd></button>
+      </section>
+
+      <div class="history" id="history"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="resultModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-ico" id="modalIcon"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalSub"></p>
+      <div class="stats" id="modalStats"></div>
+      <p class="rank-note" id="modalRank"></p>
+      <div class="modal-actions">
+        <button class="restart" id="againBtn" type="button"><svg><use href="#i-redo"/></svg>Qayta o'ynash</button>
+        <button class="ghost" id="menuBtn" type="button"><svg><use href="#i-home"/></svg>Sozlamalar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

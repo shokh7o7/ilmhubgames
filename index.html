@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ilmhub — Bizning o'yinlar</title>
+<meta name="description" content="IlmHub o'quvchilari yaratgan o'yinlar to'plami.">
+<link rel="icon" type="image/svg+xml" href="icons/ilmhub.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="ilmhub">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c2.800 15.500 10.500 23.200 26 26-15.500 2.800-23.200 10.500-26 26-2.800-15.500-10.500-23.200-26-26 15.500-2.800 23.200-10.500 26-26z" fill="#f5b82e"/></svg>
+      <span>ilm<b>hub</b></span>
+    </a>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a href="#top">Bosh sahifa</a>
+      <a href="#reyting">Reyting</a>
+      <a href="#oyinlar">O'yinlar</a>
+    </nav>
+    <span class="group-pill" id="groupName"></span>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-wrap" id="drawerWrap" aria-hidden="true">
+  <div class="drawer-shade" id="drawerShade"></div>
+  <aside class="drawer" aria-label="Mobil menyu">
+    <div class="drawer-head">
+      <span class="brand-text">ilm<b>hub</b></span>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="Menyuni yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a href="#top">Bosh sahifa</a>
+    <a href="#reyting">Reyting</a>
+    <a href="#oyinlar">O'yinlar</a>
+    <span class="drawer-group" id="drawerGroup"></span>
+  </aside>
+</div>
+
+<main>
+  <section class="hero" id="featured" aria-live="polite">
+    <div class="hero-media"></div>
+    <div class="container hero-inner" id="featuredInner"></div>
+  </section>
+
+  <section class="section container" id="reyting">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Eng yaxshilar</span>
+        <h2>Reyting</h2>
+      </div>
+      <p>Ovozlar bo'yicha birinchi uchta o'yin.</p>
+    </div>
+    <div class="podium" id="podium"></div>
+  </section>
+
+  <section class="section container" id="oyinlar">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">To'plam</span>
+        <h2>Barcha o'yinlar</h2>
+      </div>
+      <p id="resultCount"></p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="O'yin yoki muallif nomi" autocomplete="off">
+      </label>
+      <div class="chip-row">
+        <div class="chip-group" id="sortChips" role="group" aria-label="Saralash">
+          <span class="chip-label">Saralash</span>
+          <button class="chip active" type="button" data-sort="votes" aria-pressed="true">Ovozlar</button>
+          <button class="chip" type="button" data-sort="name" aria-pressed="false">Nomi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>ilmhub o'quv markazi. Barcha o'yinlar o'quvchilar tomonidan yaratilgan.</span>
+    <span>menu by <b>Tursunov Shohjahon</b></span>
+  </div>
+</footer>
+
+<div class="game-view" id="gameView" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+  <div class="game-bar">
+    <div class="game-info">
+      <h3 id="gameTitle"></h3>
+      <span id="gameAuthor"></span>
+    </div>
+    <a class="ghost-link" id="gameTab" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Yangi tabda</span>
+    </a>
+    <button class="close-btn" id="gameClose" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Yopish</span>
+    </button>
+  </div>
+  <iframe id="gameFrame" title="O'yin oynasi" allow="fullscreen"></iframe>
+</div>
+
+<div class="dialog-wrap" id="dialogWrap" aria-hidden="true">
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+    <div class="dialog-icon" id="dialogIcon"></div>
+    <h3 id="dialogTitle"></h3>
+    <p id="dialogText"></p>
+    <button class="btn primary" id="dialogOk" type="button">Tushunarli</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="games.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

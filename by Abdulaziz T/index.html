@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-viewport">
+    
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="nebula-purple"></div>
+      <div class="nebula-blue"></div>
+      <div class="energy-arc arc-purple"></div>
+      <div class="energy-arc arc-blue"></div>
+
+      <svg class="bolt bolt-left-mid" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+      </svg>
+      <svg class="bolt bolt-right-top" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+      </svg>
+      <svg class="bolt bolt-right-mid" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+      </svg>
+
+      <div class="shard shard-1"></div>
+      <div class="shard shard-2"></div>
+      <div class="shard shard-3"></div>
+      <div class="shard shard-4"></div>
+
+      <div class="horizon-floor"></div>
+      <div class="mist-left"></div>
+      <div class="mist-right"></div>
+    </div>
+
+    <header class="top-bar">
+      <div class="brand-logo">
+        <svg class="brand-bolt" viewBox="0 0 24 24" fill="url(#boltGrad)">
+          <defs>
+            <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e879f9" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <path d="M13 2L4 14h6.5l-1 8L19 10h-6.5L13 2z" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-top">Click</span>
+          <span class="brand-bottom">Challenge</span>
+        </div>
+      </div>
+
+      <div class="top-pill">
+        <svg class="icon-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+        </svg>
+        <span>Tez bos! &nbsp;G‘olib bo‘l!</span>
+      </div>
+    </header>
+
+    <section class="stage-grid">
+      
+      <aside class="left-panel">
+        <div class="gamepad-showcase">
+          <svg class="neon-gamepad" viewBox="0 0 260 180" fill="none">
+            <defs>
+              <linearGradient id="padBody" x1="0" y1="0" x2="260" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2b1754" />
+                <stop offset="50%" stop-color="#110c24" />
+                <stop offset="100%" stop-color="#0a1633" />
+              </linearGradient>
+              <linearGradient id="padRim" x1="0" y1="0" x2="260" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d946ef" />
+                <stop offset="50%" stop-color="#7c3aed" />
+                <stop offset="100%" stop-color="#00d2ff" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-18 130 90)">
+              <path d="M55 48 C32 48 16 74 14 112 C12 136 26 148 42 142 C54 137 64 116 78 112 L182 112 C196 116 206 137 218 142 C234 148 248 136 246 112 C244 74 228 48 205 48 C184 48 172 56 130 56 C88 56 76 48 55 48 Z"
+                fill="url(#padBody)" stroke="url(#padRim)" stroke-width="3.5" />
+              <rect x="52" y="72" width="12" height="32" rx="3" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5" />
+              <rect x="42" y="82" width="32" height="12" rx="3" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5" />
+              <circle cx="94" cy="102" r="14" fill="#090714" stroke="#a855f7" stroke-width="2" />
+              <circle cx="94" cy="102" r="8" fill="#1e163b" />
+              <circle cx="166" cy="102" r="14" fill="#090714" stroke="#38bdf8" stroke-width="2" />
+              <circle cx="166" cy="102" r="8" fill="#122645" />
+              <circle cx="202" cy="72" r="6" fill="#130f2b" stroke="#38bdf8" stroke-width="1.8" />
+              <circle cx="216" cy="84" r="6" fill="#130f2b" stroke="#f43f5e" stroke-width="1.8" />
+              <circle cx="202" cy="96" r="6" fill="#130f2b" stroke="#60a5fa" stroke-width="1.8" />
+              <circle cx="188" cy="84" r="6" fill="#130f2b" stroke="#e879f9" stroke-width="1.8" />
+              <rect x="104" y="60" width="52" height="24" rx="5" fill="#0c0a1d" stroke="#8b5cf6" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="glass-card side-panel-card">
+          <div class="panel-header">
+            <svg class="icon-purple" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+            </svg>
+            <span>O‘yin Holati</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Bosishlar:</span>
+            <span class="stat-value cyan-num" id="scoreDisplay">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Tezlik (CPS):</span>
+            <span class="stat-value purple-num" id="cpsDisplay">0.0</span>
+          </div>
+          <p class="status-hint" id="statusMessage">Vaqtni tanlang va bosing</p>
+        </div>
+      </aside>
+
+      <div class="center-stage">
+        <div class="hero-header">
+          <div class="hero-rings" aria-hidden="true"></div>
+          <svg class="hero-crown" viewBox="0 0 64 44" fill="none">
+            <defs>
+              <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+            <path d="M8 36L4 14L20 24L32 8L44 24L60 14L56 36H8Z" fill="url(#crownGold)" />
+            <rect x="8" y="38" width="48" height="4" rx="2" fill="#f59e0b" />
+            <circle cx="4" cy="12" r="3" fill="#fef08a" />
+            <circle cx="32" cy="6" r="3.5" fill="#fef08a" />
+            <circle cx="60" cy="12" r="3" fill="#fef08a" />
+          </svg>
+
+          <h1 class="hero-title">
+            <span class="title-top">Click</span>
+            <span class="title-bottom">Challenge</span>
+          </h1>
+          <p class="hero-subtitle">Reaksiya tezligingni sinab ko‘r!</p>
+        </div>
+
+        <div class="nickname-box">
+          <svg class="user-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+          </svg>
+          <input
+            type="text"
+            id="nicknameInput"
+            maxlength="16"
+            placeholder="Nickname kiriting..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="time-selector" role="group" aria-label="Vaqt tanlash">
+          <button type="button" class="time-btn" data-time="5">
+            <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" stroke-linecap="round" />
+            </svg>
+            <span>5s</span>
+          </button>
+
+          <button type="button" class="time-btn active" data-time="10">
+            <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" stroke-linecap="round" />
+            </svg>
+            <span>10s</span>
+          </button>
+
+          <button type="button" class="time-btn" data-time="25">
+            <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" stroke-linecap="round" />
+            </svg>
+            <span>25s</span>
+          </button>
+        </div>
+
+        <div class="pedestal-area">
+          <svg class="center-lightning" viewBox="0 0 420 180" fill="none" aria-hidden="true">
+            <path d="M10 40 L95 75 L125 60 L195 105 M410 45 L325 80 L290 62 L230 105" stroke="#d946ef" stroke-width="3" stroke-linecap="round" />
+          </svg>
+
+          <button type="button" id="mainClickBtn" class="big-circle-btn">
+            <span class="btn-inner-ring"></span>
+            <svg id="cursorGraphic" class="cursor-icon" viewBox="0 0 64 64" fill="none">
+              <path d="M22 14V6M12 18L6 12M32 18L38 12M10 28H4" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+              <path d="M24 22L50 34L38 39L45 51L39 54L32 42L24 50V22Z" fill="#ffffff" />
+            </svg>
+            <span id="centerBigNumber" class="center-big-number hidden">3</span>
+            <span id="btnMainText" class="btn-label">Boshing!</span>
+          </button>
+
+          <div class="neon-pedestal" aria-hidden="true">
+            <div class="pedestal-top"></div>
+            <div class="pedestal-mid"></div>
+            <div class="pedestal-base"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="mouse-showcase">
+          <svg class="neon-mouse" viewBox="0 0 220 150" fill="none">
+            <defs>
+              <linearGradient id="mouseShell" x1="20" y1="20" x2="200" y2="130" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#191636" />
+                <stop offset="100%" stop-color="#090d24" />
+              </linearGradient>
+              <linearGradient id="mouseNeon" x1="20" y1="20" x2="200" y2="130" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d946ef" />
+                <stop offset="100%" stop-color="#00d2ff" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(20 110 75)">
+              <rect x="42" y="34" width="136" height="76" rx="38" fill="url(#mouseShell)" stroke="url(#mouseNeon)" stroke-width="3" />
+              <path d="M92 34 V110" stroke="#38bdf8" stroke-width="2" />
+              <path d="M42 72 H92" stroke="#38bdf8" stroke-width="2" />
+              <rect x="58" y="66" width="22" height="12" rx="6" fill="#d946ef" stroke="#f5d0fe" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="glass-card countdown-card">
+          <div class="countdown-info">
+            <span class="countdown-label">Qolgan vaqt</span>
+            <span class="countdown-sub" id="selectedDurationLabel">Tanlangan: 10s</span>
+          </div>
+          <div class="countdown-readout">
+            <span id="timerDisplay">10.0</span><small>s</small>
+          </div>
+        </div>
+
+        <div class="glass-card leaderboard-card">
+          <div class="leaderboard-header">
+            <svg class="icon-gold-lg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z" />
+            </svg>
+            <h2>Top Reyting</h2>
+          </div>
+
+          <ul id="leaderboardList" class="leaderboard-list">
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="bottom-area">
+      <div class="feature-bar">
+        <div class="feature-item">
+          <svg class="icon-cyan" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4 14h6.5l-1 8L19 10h-6.5L13 2z" />
+          </svg>
+          <span>Tez bo‘l</span>
+        </div>
+        <div class="feature-divider"></div>
+        <div class="feature-item">
+          <svg class="icon-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z" />
+          </svg>
+          <span>G‘olib bo‘l</span>
+        </div>
+        <div class="feature-divider"></div>
+        <div class="feature-item">
+          <svg class="icon-star" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <span>Reytingda birinchi bo‘l</span>
+        </div>
+      </div>
+
+      <div class="footer-credit">
+        <span class="credit-line"></span>
+        <p>
+          <svg class="icon-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          Click Challenge — Do‘stlaring bilan yanada qiziqarli!
+        </p>
+        <span class="credit-line"></span>
+      </div>
+    </footer>
+
+    <div id="resultModal" class="result-overlay hidden" role="dialog" aria-modal="true">
+      <div class="result-card">
+        <div class="confetti-burst" aria-hidden="true"></div>
+        <svg class="result-crown" viewBox="0 0 64 44" fill="none">
+          <path d="M8 36L4 14L20 24L32 8L44 24L60 14L56 36H8Z" fill="#facc15" />
+          <rect x="8" y="38" width="48" height="4" rx="2" fill="#f59e0b" />
+        </svg>
+        <h2 class="result-heading" id="resultTitle">Ajoyib natija!</h2>
+        <p class="result-player" id="resultPlayerName">You</p>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span class="metric-num cyan-num" id="finalScoreText">0</span>
+            <span class="metric-lbl">Jami bosish</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num purple-num" id="finalCpsText">0.0</span>
+            <span class="metric-lbl">Bosish / soniya</span>
+          </div>
+        </div>
+
+        <button type="button" id="replayBtn" class="replay-btn">
+          Qayta o‘ynash
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

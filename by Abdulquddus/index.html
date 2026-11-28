@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Matrix</title>
+  <meta name="theme-color" content="#0a0a14">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <div class="topbar">
+      <span>Yurish: <b id="moves">0</b></span>
+      <span>Juftlar: <b id="pairs">0 / 8</b></span>
+      <span>Eng kam: <b id="best">-</b></span>
+    </div>
+    <div id="board"></div>
+    <div class="bottom">
+      <p id="status">Juftliklarni toping</p>
+      <button class="restart" onclick="startGame()"><i class="fa-solid fa-rotate-right"></i> Qayta boshlash</button>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
